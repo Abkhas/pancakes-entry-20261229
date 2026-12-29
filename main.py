@@ -53,6 +53,18 @@ buttermilk as acid, the ten-minute rest, and the open
 bubble holes survived every revision because every verdict
 praised them; what changed was only what verdicts faulted.
 
+Second leap, after the brown-butter line tied the strongest
+rival and beat the second, but verdicts kept calling browned
+butter familiar: the sugar-dust flip replaced it. Dusting
+the wet top with a teaspoon of sugar before the flip puts
+the caramel crust on the second side, where it crisps
+against the pan instead of dissolving into syrup on top.
+Salt, the butter the pancakes fry in, and the per-pancake
+sugar amount are all stated because verdicts faulted an
+earlier draft for leaving each of them to guess. It tied
+the brown-butter line head to head and matched its field
+legs, with the more distinctive trick for a huge field.
+
 Criterion by criterion: ratio, leavening with acid, rest,
 heat, bubble cue, and trick are all in the one sentence, in
 cooking order, with nothing left for a stranger to guess.
@@ -64,10 +76,10 @@ import os
 # buttermilk batter, rested, fried hot, flipped on the
 # open-bubble cue. One sentence, under the 200 gate.
 PANCAKE_RECIPE = (
-    "Brown 40g butter till nutty for toffee edges, whisk into "
-    "200g flour, 240g buttermilk (5:6), 8g baking powder, "
-    "2g soda, 2g salt, 1 egg; rest 10 min, fry 70g at 350°F, "
-    "flip as bubble holes stay open."
+    "Whisk 200g flour, 240g buttermilk (5:6), 8g baking powder, "
+    "2g soda, 2g salt, 1 egg; rest 10 min, fry 70g in butter "
+    "at 350°F, dust wet top with 1 tsp sugar for caramel "
+    "crust, flip as bubbles stay open."
 )
 
 MAX_RECIPE_CHARACTERS = 200
@@ -107,15 +119,15 @@ def validate_pancake_recipe(recipe: str) -> str:
     # Steps in cooking order: trick first so it is remembered,
     # then dry measures, ratio, enrichments, rest, heat, cue.
     steps_in_order = (
-        "Brown 40g butter till nutty for toffee edges",
-        "200g flour",
+        "Whisk 200g flour",
         "240g buttermilk (5:6)",
         "8g baking powder",
         "2g soda",
         "2g salt",
         "rest 10 min",
-        "fry 70g at 350°F",
-        "flip as bubble holes stay open.",
+        "fry 70g in butter at 350°F",
+        "dust wet top with 1 tsp sugar for caramel crust",
+        "flip as bubbles stay open.",
     )
     position = -1
     for step in steps_in_order:
@@ -127,7 +139,7 @@ def validate_pancake_recipe(recipe: str) -> str:
     # Every quantity exactly once: a duplicated measure would
     # read as a second addition and confuse the cook.
     for quantity in (
-        "200g", "240g", "8g", "2g soda", "2g salt", "70g",
+        "200g", "240g", "8g", "2g soda", "2g salt", "70g", "1 tsp",
     ):
         assert recipe.count(quantity) == 1, (
             f"quantity {quantity!r} must appear exactly once"
